@@ -3,7 +3,7 @@ import { readonly, ref, watch } from 'vue'
 export type Locale = 'zh' | 'en'
 
 const STORAGE_KEY = 'legal-portal:locale'
-const locale = ref<Locale>('zh')
+const locale = ref<Locale>('en')
 let initialized = false
 
 function applyLocale(): void {
@@ -15,9 +15,10 @@ function initialize(): void {
   initialized = true
 
   try {
-    if (window.localStorage.getItem(STORAGE_KEY) === 'en') locale.value = 'en'
+    const saved = window.localStorage.getItem(STORAGE_KEY)
+    if (saved === 'zh' || saved === 'en') locale.value = saved
   } catch {
-    // 存储不可用时使用默认中文界面。
+    // 存储不可用时使用默认英文界面。
   }
 
   applyLocale()
